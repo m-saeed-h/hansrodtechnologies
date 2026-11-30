@@ -16,6 +16,12 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hansrodtechnologies.com"),
+
+  verification: {
+    google: "gr0gPAB2UuJ9YMdWXa7aBYQPDBv0LsPe_XmhOTTgy1A",
+  },
+
+  // Keep your other existing metadata below
   title: {
     default: "Hansrod Technologies | Professional Software & Web Development",
     template: "%s | Hansrod Technologies",
