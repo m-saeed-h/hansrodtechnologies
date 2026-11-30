@@ -88,6 +88,8 @@ type Project = {
   /** Live site link, shown as "Visit Live Site". */
   url?: string;
   urlLabel?: string;
+  /** Real screenshot (from /public). When set, it replaces the illustrated mockup. */
+  image?: { src: string; alt: string };
 };
 
 const PROJECTS: Project[] = [
@@ -108,6 +110,10 @@ const PROJECTS: Project[] = [
       "A complete Shopify e-commerce store designed, developed and launched for WADUD Perfumes, featuring a customised storefront, product catalogue and online shopping experience.",
     tags: ["Shopify", "Store Design", "E-commerce"],
     visual: "store",
+    image: {
+      src: "/portfolio/wadud-perfumes.webp",
+      alt: "WADUD Perfumes homepage: dark and gold hero with the WADUD wordmark, the tagline “Smell good, it’s Sunnah” and perfume oil bottles",
+    },
     client: true,
     url: "https://wadudperfumes.com/",
     urlLabel: "Visit Live Store",
@@ -510,7 +516,26 @@ export default function Home() {
                   <div className="relative flex h-64 items-center justify-center overflow-hidden bg-linear-to-br from-[#102B4B] via-[#07111F] to-[#06101D] p-6">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,123,255,0.18),transparent_70%)]" />
 
-                    {project.visual === "corporate" && (
+                    {project.image && (
+                      <div className="relative w-full max-w-[340px] overflow-hidden rounded-xl border border-blue-400/30 bg-[#07111F] shadow-2xl transition duration-500 group-hover:scale-105">
+                        {/* Browser chrome */}
+                        <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
+                          <span className="h-2 w-2 rounded-full bg-slate-600" />
+                          <span className="h-2 w-2 rounded-full bg-slate-600" />
+                          <span className="h-2 w-2 rounded-full bg-slate-600" />
+                        </div>
+                        <Image
+                          src={project.image.src}
+                          alt={project.image.alt}
+                          width={1400}
+                          height={723}
+                          sizes="(min-width: 1024px) 340px, 90vw"
+                          className="h-auto w-full"
+                        />
+                      </div>
+                    )}
+
+                    {!project.image && project.visual === "corporate" && (
                       <div aria-hidden="true" className="relative w-full max-w-[280px] rounded-xl border border-blue-400/30 bg-[#07111F] p-4 shadow-2xl transition duration-500 group-hover:scale-105">
                         <div className="flex items-center justify-between border-b border-white/10 pb-3">
                           <div className="h-3 w-20 rounded bg-brand/70" />
@@ -533,7 +558,7 @@ export default function Home() {
                       </div>
                     )}
 
-                    {project.visual === "store" && (
+                    {!project.image && project.visual === "store" && (
                       <div aria-hidden="true" className="relative w-full max-w-[280px] rounded-xl border border-blue-400/30 bg-[#07111F] p-4 shadow-2xl transition duration-500 group-hover:scale-105">
                         <div className="flex items-center justify-between border-b border-white/10 pb-3">
                           <div className="h-3 w-16 rounded bg-brand/70" />
@@ -549,7 +574,7 @@ export default function Home() {
                       </div>
                     )}
 
-                    {project.visual === "ai" && (
+                    {!project.image && project.visual === "ai" && (
                       <div aria-hidden="true" className="relative w-full max-w-[280px] rounded-xl border border-blue-400/30 bg-[#07111F] p-4 shadow-2xl transition duration-500 group-hover:scale-105">
                         <div className="flex items-center justify-between">
                           <div className="h-3 w-24 rounded bg-brand/70" />
