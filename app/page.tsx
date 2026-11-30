@@ -758,7 +758,7 @@ export default function Home() {
 
     <div className="mt-12 border-t border-white/10 pt-6 text-center">
       <p className="text-xs text-slate-500">
-        © {new Date().getFullYear()} Hansrod Technologies. All rights reserved.
+       © 2026 Hansrod Technologies. All rights reserved.
       </p>
       <p className="mt-2 text-xs tracking-wider text-brand">
         BEYOND IDEAS.
