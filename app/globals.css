@@ -1,24 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #07111F;
-  --foreground: #ffffff;
+/* `dark:` utilities follow the data-theme attribute on <html>, not the OS setting,
+   so the theme toggle can override the system preference. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ---------- Theme tokens ---------- */
+
+/* Dark (default: the original Hansrod look) */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #07111f;        /* page background */
+  --surface: #0b192b;     /* cards, menus, form */
+  --surface-2: #050d18;   /* footer */
+  --fg: #ffffff;          /* headings, primary text */
+  --strong: #e2e8f0;      /* hero paragraph */
+  --soft: #cbd5e1;        /* nav links, list items */
+  --muted: #94a3b8;       /* body copy */
+  --subtle: #64748b;      /* labels, placeholders */
+  --accent: #60a5fa;      /* small blue text: eyebrows, badges */
+  --brand-ink: #087bff;   /* brand-blue text, contrast-safe for this theme */
 }
 
+/* Light */
+[data-theme="light"] {
+  color-scheme: light;
+  --page: #f5f8fc;
+  --surface: #ffffff;
+  --surface-2: #eaf0f8;
+  --fg: #07111f;
+  --strong: #1e293b;
+  --soft: #334155;
+  --muted: #475569;
+  --subtle: #64748b;
+  --accent: #0058c4;
+  --brand-ink: #0066dd;
+}
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--page);
+  --color-foreground: var(--fg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-    --color-brand: #087BFF;
-  --color-brand-dark: #0066DD;
+
+  --color-brand: #087bff;
+  --color-brand-dark: #0066dd;
+  --color-brand-ink: var(--brand-ink);
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-strong: var(--strong);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
 }
 
-
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-
+  background: var(--page);
+  color: var(--fg);
 }

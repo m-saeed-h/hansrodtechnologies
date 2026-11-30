@@ -14,10 +14,35 @@ import {
 
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import ThemeToggle from "@/app/ThemeToggle";
 
 const OrbitalScene = dynamic(() => import("@/app/OrbitalScene"), {
   ssr: false,
 });
+
+/** Dark logo has a solid navy background; the light one is transparent with navy text. */
+function Logo({ className, priority }: { className: string; priority?: boolean }) {
+  return (
+    <>
+      <Image
+        src="/logo-new.png"
+        alt="Hansrod Technologies"
+        width={1457}
+        height={403}
+        priority={priority}
+        className={`hidden h-auto dark:block ${className}`}
+      />
+      <Image
+        src="/logo-light.png"
+        alt="Hansrod Technologies"
+        width={1457}
+        height={403}
+        priority={priority}
+        className={`h-auto dark:hidden ${className}`}
+      />
+    </>
+  );
+}
 
 const SITE_URL = "https://hansrodtechnologies.com";
 const CONTACT_EMAIL = "info@hansrodtechnologies.com";
@@ -31,7 +56,7 @@ const NAV_LINKS = [
 ] as const;
 
 const FOCUS_RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07111F]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-page";
 
 type Service = {
   number: string;
@@ -167,28 +192,21 @@ export default function Home() {
     // reducedMotion="user": skips transform animations for visitors who ask for less motion
     <MotionConfig reducedMotion="user">
       {/* overflow-x-clip (not overflow-hidden) so the sticky nav keeps working */}
-      <main className="min-h-screen overflow-x-clip bg-[#07111F] text-white">
+      <main className="min-h-screen overflow-x-clip bg-page text-fg">
 
         {/* Navigation */}
-        <nav className="sticky top-0 z-50 flex items-center justify-between bg-[#07111F]/80 px-6 py-5 backdrop-blur-xl md:px-12">
+        <nav className="sticky top-0 z-50 flex items-center justify-between bg-page/80 px-6 py-5 backdrop-blur-xl md:px-12">
           <a href="#home" className={`rounded-sm ${FOCUS_RING}`}>
-            <Image
-              src="/logo-new.png"
-              alt="Hansrod Technologies"
-              width={220}
-              height={80}
-              priority
-              className="h-auto w-[160px] md:w-[220px]"
-            />
+            <Logo priority className="w-[160px] md:w-[220px]" />
           </a>
 
           {/* Desktop navigation */}
-          <div className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
+          <div className="hidden items-center gap-8 text-sm text-soft md:flex">
             {NAV_LINKS.map(([label, href]) => (
               <a
                 key={label}
                 href={href}
-                className={`rounded-sm transition hover:text-white ${FOCUS_RING}`}
+                className={`rounded-sm transition hover:text-fg ${FOCUS_RING}`}
               >
                 {label}
               </a>
@@ -198,16 +216,20 @@ export default function Home() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className={`hidden rounded-full bg-brand px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark sm:inline-flex ${FOCUS_RING}`}
+              className={`hidden rounded-full bg-brand text-white px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark sm:inline-flex ${FOCUS_RING}`}
             >
               Get a Quote
             </a>
+
+            <ThemeToggle
+              className={`rounded-lg border border-brand/40 p-2.5 text-fg transition hover:bg-brand/10 ${FOCUS_RING}`}
+            />
 
             {/* Mobile menu button */}
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className={`rounded-lg border border-brand/40 p-2 text-white transition hover:bg-brand/10 md:hidden ${FOCUS_RING}`}
+              className={`rounded-lg border border-brand/40 p-2 text-fg transition hover:bg-brand/10 md:hidden ${FOCUS_RING}`}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -220,15 +242,15 @@ export default function Home() {
           {menuOpen && (
             <div
               id="mobile-menu"
-              className="absolute left-0 right-0 top-full mx-4 rounded-2xl border border-brand/20 bg-[#0B192B] p-6 shadow-xl md:hidden"
+              className="absolute left-0 right-0 top-full mx-4 rounded-2xl border border-brand/20 bg-surface p-6 shadow-xl md:hidden"
             >
-              <div className="flex flex-col gap-5 text-sm text-slate-300">
+              <div className="flex flex-col gap-5 text-sm text-soft">
                 {NAV_LINKS.map(([label, href]) => (
                   <a
                     key={label}
                     href={href}
                     onClick={() => setMenuOpen(false)}
-                    className={`rounded-sm transition hover:text-blue-400 ${FOCUS_RING}`}
+                    className={`rounded-sm transition hover:text-accent ${FOCUS_RING}`}
                   >
                     {label}
                   </a>
@@ -237,7 +259,7 @@ export default function Home() {
                 <a
                   href="#contact"
                   onClick={() => setMenuOpen(false)}
-                  className={`rounded-full bg-brand px-5 py-3 text-center font-semibold text-white ${FOCUS_RING}`}
+                  className={`rounded-full bg-brand text-white px-5 py-3 text-center font-semibold ${FOCUS_RING}`}
                 >
                   Get a Quote
                 </a>
@@ -258,7 +280,7 @@ export default function Home() {
           <OrbitalScene />
 
           {/* Dark text readability gradient */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(7,17,31,0.80)_0%,rgba(7,17,31,0.55)_42%,transparent_75%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--page)_80%,transparent)_0%,color-mix(in_oklab,var(--page)_55%,transparent)_42%,transparent_75%)]" />
 
           {/* Hero content */}
           <motion.div
@@ -267,16 +289,16 @@ export default function Home() {
             transition={{ duration: 1 }}
             className="relative z-10 mx-auto max-w-5xl"
           >
-            <p className="mb-7 text-xs font-semibold uppercase tracking-[0.25em] text-blue-400 sm:text-sm md:tracking-[0.45em]">
+            <p className="mb-7 text-xs font-semibold uppercase tracking-[0.25em] text-accent sm:text-sm md:tracking-[0.45em]">
               Software · Websites · Intelligent Solutions
             </p>
 
             <h1 className="text-6xl font-extrabold tracking-tight sm:text-7xl md:text-8xl lg:text-9xl">
               Beyond
-              <span className="block text-brand">Ideas.</span>
+              <span className="block text-brand-ink">Ideas.</span>
             </h1>
 
-            <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-slate-200 md:text-xl">
+            <p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-strong md:text-xl">
               We transform ambitious ideas into powerful digital experiences
               that move businesses forward. From websites to intelligent
               software, we build solutions without boundaries.
@@ -285,14 +307,14 @@ export default function Home() {
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <a
                 href="#services"
-                className={`rounded-full bg-brand px-8 py-4 font-semibold shadow-[0_0_35px_-10px_#087BFF] transition hover:bg-brand-dark ${FOCUS_RING}`}
+                className={`rounded-full bg-brand text-white px-8 py-4 font-semibold shadow-[0_0_35px_-10px_#087BFF] transition hover:bg-brand-dark ${FOCUS_RING}`}
               >
                 Explore Our Services
               </a>
 
               <a
                 href="#contact"
-                className={`rounded-full border border-blue-400/60 bg-[#07111F]/40 px-8 py-4 font-semibold backdrop-blur-sm transition hover:bg-brand/10 ${FOCUS_RING}`}
+                className={`rounded-full border border-blue-400/60 bg-page/40 px-8 py-4 font-semibold backdrop-blur-sm transition hover:bg-brand/10 ${FOCUS_RING}`}
               >
                 Start a Project
               </a>
@@ -301,7 +323,7 @@ export default function Home() {
 
           {/* Scroll indicator */}
           <div className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 sm:block">
-            <div className="flex flex-col items-center gap-2 text-xs tracking-widest text-slate-400">
+            <div className="flex flex-col items-center gap-2 text-xs tracking-widest text-muted">
               <span>SCROLL TO EXPLORE</span>
               <div className="h-8 w-px bg-linear-to-b from-blue-400 to-transparent" />
             </div>
@@ -312,16 +334,16 @@ export default function Home() {
         <section id="services" className="relative px-6 py-28 md:px-12 lg:px-20">
           <div className="mx-auto max-w-7xl">
             <motion.div {...fadeUp} className="mx-auto mb-16 max-w-3xl text-center">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-brand">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-brand-ink">
                 What We Do
               </p>
 
               <h2 className="text-4xl font-extrabold tracking-tight md:text-6xl">
                 Technology That Drives{" "}
-                <span className="text-brand">Progress.</span>
+                <span className="text-brand-ink">Progress.</span>
               </h2>
 
-              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 md:text-lg">
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
                 We combine creativity, engineering and intelligent technology
                 to build digital solutions that help businesses grow.
               </p>
@@ -337,30 +359,30 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: index * 0.12 }}
-                    className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B192B] p-7 transition duration-300 hover:-translate-y-2 hover:border-brand/50 hover:shadow-[0_15px_50px_-20px_#087BFF]"
+                    className="group relative overflow-hidden rounded-2xl border border-fg/10 bg-surface p-7 transition duration-300 hover:-translate-y-2 hover:border-brand/50 hover:shadow-[0_15px_50px_-20px_#087BFF]"
                   >
                     <div
                       aria-hidden="true"
-                      className="absolute right-5 top-5 text-5xl font-black text-white/[0.04]"
+                      className="absolute right-5 top-5 text-5xl font-black text-fg/4"
                     >
                       {service.number}
                     </div>
 
-                    <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand transition group-hover:bg-brand group-hover:text-white">
+                    <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand-ink transition group-hover:bg-brand group-hover:text-white">
                       <Icon size={26} aria-hidden="true" />
                     </div>
 
-                    <h3 className="text-xl font-bold text-white">{service.title}</h3>
+                    <h3 className="text-xl font-bold text-fg">{service.title}</h3>
 
-                    <p className="mt-4 min-h-[100px] text-sm leading-relaxed text-slate-400">
+                    <p className="mt-4 min-h-[100px] text-sm leading-relaxed text-muted">
                       {service.description}
                     </p>
 
-                    <div className="mt-6 space-y-3 border-t border-white/10 pt-6">
+                    <div className="mt-6 space-y-3 border-t border-fg/10 pt-6">
                       {service.features.map((feature) => (
                         <div
                           key={feature}
-                          className="flex items-center gap-3 text-sm text-slate-300"
+                          className="flex items-center gap-3 text-sm text-soft"
                         >
                           <span className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_10px_#087BFF]" />
                           {feature}
@@ -370,7 +392,7 @@ export default function Home() {
 
                     <a
                       href="#contact"
-                      className={`mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-brand transition-all hover:gap-4 ${FOCUS_RING}`}
+                      className={`mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-brand-ink transition-all hover:gap-4 ${FOCUS_RING}`}
                     >
                       Discuss a project <span aria-hidden="true">→</span>
                     </a>
@@ -384,7 +406,7 @@ export default function Home() {
         {/* About Section */}
         <section
           id="about"
-          className="relative overflow-hidden border-t border-white/5 px-6 py-28 md:px-12 lg:px-20"
+          className="relative overflow-hidden border-t border-fg/5 px-6 py-28 md:px-12 lg:px-20"
         >
           <div className="mx-auto grid max-w-7xl items-center gap-16 md:grid-cols-2">
             {/* Left: Company introduction */}
@@ -394,27 +416,27 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <p className="mb-5 text-sm font-semibold uppercase tracking-[0.35em] text-brand">
+              <p className="mb-5 text-sm font-semibold uppercase tracking-[0.35em] text-brand-ink">
                 About Hansrod Technologies
               </p>
 
               <h2 className="text-4xl font-extrabold leading-tight tracking-tight md:text-5xl lg:text-6xl">
                 Technology That Moves{" "}
-                <span className="text-brand">Businesses Forward.</span>
+                <span className="text-brand-ink">Businesses Forward.</span>
               </h2>
 
-              <p className="mt-7 text-lg font-medium text-slate-200">
+              <p className="mt-7 text-lg font-medium text-strong">
                 Built in South Africa. Connecting businesses to possibilities worldwide.
               </p>
 
-              <p className="mt-5 leading-relaxed text-slate-400">
+              <p className="mt-5 leading-relaxed text-muted">
                 At Hansrod Technologies, we believe great technology starts with
                 great ideas. We work with businesses to transform those ideas into
                 powerful websites, intelligent systems and custom software
                 solutions.
               </p>
 
-              <p className="mt-4 leading-relaxed text-slate-400">
+              <p className="mt-4 leading-relaxed text-muted">
                 Our approach combines creative thinking, modern engineering and
                 a commitment to building digital experiences that deliver real
                 value.
@@ -422,7 +444,7 @@ export default function Home() {
 
               <a
                 href="#contact"
-                className={`mt-9 inline-flex items-center gap-3 rounded-full bg-brand px-7 py-4 font-semibold text-white shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark ${FOCUS_RING}`}
+                className={`mt-9 inline-flex items-center gap-3 rounded-full bg-brand text-white px-7 py-4 font-semibold shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark ${FOCUS_RING}`}
               >
                 Let&apos;s Work Together <span aria-hidden="true">→</span>
               </a>
@@ -439,7 +461,7 @@ export default function Home() {
             >
               <div className="absolute inset-10 rounded-full bg-blue-600/20 blur-[90px]" />
 
-              <div className="relative flex aspect-square w-[85%] items-center justify-center rounded-full border border-brand/20 bg-linear-to-br from-blue-500/10 via-[#0B192B] to-[#07111F] shadow-[0_0_80px_-30px_#087BFF]">
+              <div className="relative flex aspect-square w-[85%] items-center justify-center rounded-full border border-brand/20 bg-linear-to-br from-blue-500/10 via-surface to-page shadow-[0_0_80px_-30px_#087BFF]">
                 <div className="absolute inset-5 rounded-full border border-blue-400/20" />
                 <div className="absolute inset-12 rounded-full border border-blue-400/10" />
 
@@ -453,7 +475,7 @@ export default function Home() {
                 <div className="absolute right-[12%] top-[35%] h-2.5 w-2.5 rounded-full bg-brand shadow-[0_0_20px_#087BFF]" />
                 <div className="absolute bottom-[15%] left-[30%] h-2.5 w-2.5 rounded-full bg-blue-300 shadow-[0_0_20px_#087BFF]" />
 
-                <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-brand/20 bg-[#07111F]/80 px-5 py-2 text-xs font-semibold tracking-widest text-blue-300 backdrop-blur-md">
+                <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-brand/20 bg-page/80 px-5 py-2 text-xs font-semibold tracking-widest text-accent backdrop-blur-md">
                   CONNECTING POSSIBILITIES
                 </div>
               </div>
@@ -461,7 +483,7 @@ export default function Home() {
           </div>
 
           {/* Company strengths */}
-          <div className="mx-auto mt-24 grid max-w-7xl gap-8 border-t border-white/10 pt-12 sm:grid-cols-3">
+          <div className="mx-auto mt-24 grid max-w-7xl gap-8 border-t border-fg/10 pt-12 sm:grid-cols-3">
             {STRENGTHS.map((item, index) => (
               <motion.div
                 key={item.title}
@@ -471,8 +493,8 @@ export default function Home() {
                 transition={{ duration: 0.6, delay: index * 0.15 }}
                 className="text-center sm:text-left"
               >
-                <h3 className="text-lg font-bold text-white">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                <h3 className="text-lg font-bold text-fg">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
                   {item.description}
                 </p>
               </motion.div>
@@ -483,19 +505,19 @@ export default function Home() {
         {/* Portfolio Section */}
         <section
           id="portfolio"
-          className="relative border-t border-white/5 px-6 py-28 md:px-12 lg:px-20"
+          className="relative border-t border-fg/5 px-6 py-28 md:px-12 lg:px-20"
         >
           <div className="mx-auto max-w-7xl">
             <motion.div {...fadeUp} className="mx-auto mb-16 max-w-3xl text-center">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-brand">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-brand-ink">
                 Portfolio
               </p>
 
               <h2 className="text-4xl font-extrabold tracking-tight md:text-6xl">
-                Selected <span className="text-brand">Work.</span>
+                Selected <span className="text-brand-ink">Work.</span>
               </h2>
 
-              <p className="mt-6 text-base leading-relaxed text-slate-400 md:text-lg">
+              <p className="mt-6 text-base leading-relaxed text-muted md:text-lg">
                 Explore a glimpse of what we can create. A selection of client
                 work and concept projects showcasing our approach to innovative
                 design, powerful technology and meaningful digital experiences.
@@ -510,16 +532,16 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: index * 0.15 }}
-                  className="group overflow-hidden rounded-2xl border border-white/10 bg-[#0B192B] transition duration-300 hover:-translate-y-2 hover:border-brand/40"
+                  className="group overflow-hidden rounded-2xl border border-fg/10 bg-surface transition duration-300 hover:-translate-y-2 hover:border-brand/40"
                 >
                   {/* Project visual */}
-                  <div className="relative flex h-64 items-center justify-center overflow-hidden bg-linear-to-br from-[#102B4B] via-[#07111F] to-[#06101D] p-6">
+                  <div className="relative flex h-64 items-center justify-center overflow-hidden bg-linear-to-br from-[#DCE8F7] via-page to-surface-2 dark:from-[#102B4B] dark:to-[#06101D] p-6">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,123,255,0.18),transparent_70%)]" />
 
                     {project.image && (
-                      <div className="relative w-full max-w-[340px] overflow-hidden rounded-xl border border-blue-400/30 bg-[#07111F] shadow-2xl transition duration-500 group-hover:scale-105">
+                      <div className="relative w-full max-w-[340px] overflow-hidden rounded-xl border border-blue-400/30 bg-page shadow-2xl transition duration-500 group-hover:scale-105">
                         {/* Browser chrome */}
-                        <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
+                        <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-fg/10 px-3 py-2">
                           <span className="h-2 w-2 rounded-full bg-slate-600" />
                           <span className="h-2 w-2 rounded-full bg-slate-600" />
                           <span className="h-2 w-2 rounded-full bg-slate-600" />
@@ -536,8 +558,8 @@ export default function Home() {
                     )}
 
                     {!project.image && project.visual === "corporate" && (
-                      <div aria-hidden="true" className="relative w-full max-w-[280px] rounded-xl border border-blue-400/30 bg-[#07111F] p-4 shadow-2xl transition duration-500 group-hover:scale-105">
-                        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                      <div aria-hidden="true" className="relative w-full max-w-[280px] rounded-xl border border-blue-400/30 bg-page p-4 shadow-2xl transition duration-500 group-hover:scale-105">
+                        <div className="flex items-center justify-between border-b border-fg/10 pb-3">
                           <div className="h-3 w-20 rounded bg-brand/70" />
                           <div className="flex gap-2">
                             <div className="h-2 w-5 rounded bg-slate-600" />
@@ -545,7 +567,7 @@ export default function Home() {
                           </div>
                         </div>
                         <div className="py-7">
-                          <div className="h-4 w-3/4 rounded bg-white/80" />
+                          <div className="h-4 w-3/4 rounded bg-fg/80" />
                           <div className="mt-3 h-2 w-full rounded bg-slate-700" />
                           <div className="mt-2 h-2 w-2/3 rounded bg-slate-700" />
                           <div className="mt-5 h-8 w-24 rounded-full bg-brand" />
@@ -559,8 +581,8 @@ export default function Home() {
                     )}
 
                     {!project.image && project.visual === "store" && (
-                      <div aria-hidden="true" className="relative w-full max-w-[280px] rounded-xl border border-blue-400/30 bg-[#07111F] p-4 shadow-2xl transition duration-500 group-hover:scale-105">
-                        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                      <div aria-hidden="true" className="relative w-full max-w-[280px] rounded-xl border border-blue-400/30 bg-page p-4 shadow-2xl transition duration-500 group-hover:scale-105">
+                        <div className="flex items-center justify-between border-b border-fg/10 pb-3">
                           <div className="h-3 w-16 rounded bg-brand/70" />
                           <div className="h-5 w-5 rounded-full bg-blue-500/30" />
                         </div>
@@ -575,7 +597,7 @@ export default function Home() {
                     )}
 
                     {!project.image && project.visual === "ai" && (
-                      <div aria-hidden="true" className="relative w-full max-w-[280px] rounded-xl border border-blue-400/30 bg-[#07111F] p-4 shadow-2xl transition duration-500 group-hover:scale-105">
+                      <div aria-hidden="true" className="relative w-full max-w-[280px] rounded-xl border border-blue-400/30 bg-page p-4 shadow-2xl transition duration-500 group-hover:scale-105">
                         <div className="flex items-center justify-between">
                           <div className="h-3 w-24 rounded bg-brand/70" />
                           <div className="h-3 w-3 rounded-full bg-green-400 shadow-[0_0_12px_#4ade80]" />
@@ -595,20 +617,20 @@ export default function Home() {
                       </div>
                     )}
 
-                    <span className="absolute left-5 top-5 rounded-full border border-brand/30 bg-[#07111F]/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-blue-300">
+                    <span className="absolute left-5 top-5 rounded-full border border-brand/30 bg-page/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent">
                       {project.client ? "Client Project" : "Concept Project"}
                     </span>
                   </div>
 
                   {/* Project details */}
                   <div className="p-7">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-ink">
                       {project.category}
                     </p>
 
-                    <h3 className="mt-3 text-xl font-bold text-white">{project.title}</h3>
+                    <h3 className="mt-3 text-xl font-bold text-fg">{project.title}</h3>
 
-                    <p className="mt-4 min-h-[100px] text-sm leading-relaxed text-slate-400">
+                    <p className="mt-4 min-h-[100px] text-sm leading-relaxed text-muted">
                       {project.description}
                     </p>
 
@@ -616,7 +638,7 @@ export default function Home() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300"
+                          className="rounded-full border border-fg/10 bg-fg/5 px-3 py-1.5 text-xs text-soft"
                         >
                           {tag}
                         </span>
@@ -628,7 +650,7 @@ export default function Home() {
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`mt-6 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-brand transition hover:text-white ${FOCUS_RING}`}
+                        className={`mt-6 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-brand-ink transition hover:text-fg ${FOCUS_RING}`}
                       >
                         {project.urlLabel ?? "Visit Live Site"}
                         <span aria-hidden="true">↗</span>
@@ -645,19 +667,19 @@ export default function Home() {
         {/* Contact Section */}
         <section
           id="contact"
-          className="relative overflow-hidden border-t border-white/5 px-6 py-28 md:px-12 lg:px-20"
+          className="relative overflow-hidden border-t border-fg/5 px-6 py-28 md:px-12 lg:px-20"
         >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(8,123,255,0.12),transparent_60%)]" />
 
           <div className="relative mx-auto max-w-7xl">
             <motion.div {...fadeUp} className="mx-auto mb-16 max-w-3xl text-center">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-brand">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-brand-ink">
                 Contact Us
               </p>
               <h2 className="text-4xl font-extrabold tracking-tight md:text-6xl">
-                Let&apos;s Build Something <span className="text-brand">Great.</span>
+                Let&apos;s Build Something <span className="text-brand-ink">Great.</span>
               </h2>
-              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-400 md:text-lg">
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
                 Have an idea, a project or a business challenge? Let&apos;s talk
                 about how we can bring it to life.
               </p>
@@ -670,10 +692,10 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
               >
-                <h3 className="text-2xl font-bold text-white">
+                <h3 className="text-2xl font-bold text-fg">
                   Let&apos;s Start a Conversation
                 </h3>
-                <p className="mt-4 leading-7 text-slate-400">
+                <p className="mt-4 leading-7 text-muted">
                   Tell us about your project. Whether you need a website, an
                   online store, intelligent automation or custom software,
                   we&apos;d love to hear from you.
@@ -681,18 +703,18 @@ export default function Home() {
 
                 <div className="mt-10 space-y-6">
                   <div>
-                    <p className="text-sm text-slate-500">Email</p>
+                    <p className="text-sm text-subtle">Email</p>
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
-                      className={`mt-1 inline-block rounded-sm text-white transition hover:text-brand ${FOCUS_RING}`}
+                      className={`mt-1 inline-block rounded-sm text-fg transition hover:text-brand-ink ${FOCUS_RING}`}
                     >
                       {CONTACT_EMAIL}
                     </a>
                   </div>
 
                   <div>
-                    <p className="text-sm text-slate-500">Location</p>
-                    <p className="mt-1 text-white">
+                    <p className="text-sm text-subtle">Location</p>
+                    <p className="mt-1 text-fg">
                       South Africa · Serving Clients Worldwide
                     </p>
                   </div>
@@ -706,7 +728,7 @@ export default function Home() {
                 transition={{ duration: 0.9 }}
                 action={`https://formsubmit.co/${CONTACT_EMAIL}`}
                 method="POST"
-                className="space-y-5 rounded-2xl border border-white/10 bg-[#0B192B] p-6 md:p-8"
+                className="space-y-5 rounded-2xl border border-fg/10 bg-surface p-6 md:p-8"
               >
                 <input type="hidden" name="_subject" value="New Hansrod Technologies Enquiry" />
                 <input type="hidden" name="_captcha" value="true" />
@@ -724,7 +746,7 @@ export default function Home() {
                 />
 
                 <div>
-                  <label htmlFor="contact-name" className="mb-2 block text-sm text-slate-300">
+                  <label htmlFor="contact-name" className="mb-2 block text-sm text-soft">
                     Your Name
                   </label>
                   <input
@@ -734,12 +756,12 @@ export default function Home() {
                     required
                     autoComplete="name"
                     placeholder="Enter your name"
-                    className="w-full rounded-lg border border-white/10 bg-[#07111F] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-brand focus:ring-2 focus:ring-brand/30"
+                    className="w-full rounded-lg border border-fg/10 bg-page px-4 py-3 text-fg outline-none transition placeholder:text-subtle focus:border-brand focus:ring-2 focus:ring-brand/30"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-email" className="mb-2 block text-sm text-slate-300">
+                  <label htmlFor="contact-email" className="mb-2 block text-sm text-soft">
                     Email Address
                   </label>
                   <input
@@ -749,12 +771,12 @@ export default function Home() {
                     required
                     autoComplete="email"
                     placeholder="you@example.com"
-                    className="w-full rounded-lg border border-white/10 bg-[#07111F] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-brand focus:ring-2 focus:ring-brand/30"
+                    className="w-full rounded-lg border border-fg/10 bg-page px-4 py-3 text-fg outline-none transition placeholder:text-subtle focus:border-brand focus:ring-2 focus:ring-brand/30"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="contact-message" className="mb-2 block text-sm text-slate-300">
+                  <label htmlFor="contact-message" className="mb-2 block text-sm text-soft">
                     Tell Us About Your Project
                   </label>
                   <textarea
@@ -763,13 +785,13 @@ export default function Home() {
                     required
                     rows={5}
                     placeholder="Tell us what you have in mind..."
-                    className="w-full resize-none rounded-lg border border-white/10 bg-[#07111F] px-4 py-3 text-white outline-none transition placeholder:text-slate-500 focus:border-brand focus:ring-2 focus:ring-brand/30"
+                    className="w-full resize-none rounded-lg border border-fg/10 bg-page px-4 py-3 text-fg outline-none transition placeholder:text-subtle focus:border-brand focus:ring-2 focus:ring-brand/30"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-brand px-6 py-4 font-semibold text-white shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B192B]"
+                  className="w-full rounded-full bg-brand text-white px-6 py-4 font-semibold shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   Send Enquiry
                 </button>
@@ -779,33 +801,27 @@ export default function Home() {
         </section>
 
         {/* Footer */}
-        <footer className="border-t border-white/10 bg-[#050D18] px-6 py-12 md:px-12 lg:px-20">
+        <footer className="border-t border-fg/10 bg-surface-2 px-6 py-12 md:px-12 lg:px-20">
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-10 md:grid-cols-3">
               <div>
                 <a href="#home" className={`inline-block rounded-sm ${FOCUS_RING}`}>
-                  <Image
-                    src="/logo-new.png"
-                    alt="Hansrod Technologies"
-                    width={220}
-                    height={70}
-                    className="h-auto w-52"
-                  />
+                  <Logo className="w-52" />
                 </a>
-                <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
+                <p className="mt-4 max-w-xs text-sm leading-6 text-muted">
                   Beyond Ideas. Building modern software, websites and
                   intelligent solutions for businesses worldwide.
                 </p>
               </div>
 
               <div>
-                <h3 className="mb-4 font-semibold text-white">Quick Links</h3>
-                <div className="flex flex-col items-start gap-3 text-sm text-slate-400">
+                <h3 className="mb-4 font-semibold text-fg">Quick Links</h3>
+                <div className="flex flex-col items-start gap-3 text-sm text-muted">
                   {NAV_LINKS.map(([label, href]) => (
                     <a
                       key={label}
                       href={href}
-                      className={`rounded-sm transition hover:text-brand ${FOCUS_RING}`}
+                      className={`rounded-sm transition hover:text-brand-ink ${FOCUS_RING}`}
                     >
                       {label}
                     </a>
@@ -814,25 +830,25 @@ export default function Home() {
               </div>
 
               <div>
-                <h3 className="mb-4 font-semibold text-white">Get In Touch</h3>
+                <h3 className="mb-4 font-semibold text-fg">Get In Touch</h3>
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className={`rounded-sm text-sm text-slate-400 transition hover:text-brand ${FOCUS_RING}`}
+                  className={`rounded-sm text-sm text-muted transition hover:text-brand-ink ${FOCUS_RING}`}
                 >
                   {CONTACT_EMAIL}
                 </a>
-                <p className="mt-3 text-sm text-slate-400">
+                <p className="mt-3 text-sm text-muted">
                   South Africa · Serving Clients Worldwide
                 </p>
               </div>
             </div>
 
-            <div className="mt-12 border-t border-white/10 pt-6 text-center">
+            <div className="mt-12 border-t border-fg/10 pt-6 text-center">
               {/* Hard-coded: new Date() breaks static prerendering here. Update each January. */}
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-subtle">
                 © 2026 Hansrod Technologies. All rights reserved.
               </p>
-              <p className="mt-2 text-xs tracking-wider text-brand">BEYOND IDEAS.</p>
+              <p className="mt-2 text-xs tracking-wider text-brand-ink">BEYOND IDEAS.</p>
             </div>
           </div>
         </footer>
