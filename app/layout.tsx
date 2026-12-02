@@ -17,6 +17,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.hansrodtechnologies.com"),
 
+  // Homepage canonical. Pages that set their own (South Africa, United Kingdom) override this.
+  alternates: { canonical: "/" },
+
   verification: {
     google: "gr0gPAB2UuJ9YMdWXa7aBYQPDBv0LsPe_XmhOTTgy1A",
   },

@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Thank You",
   description: "Your enquiry has been sent to Hansrod Technologies.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/thank-you" },
 };
 
 export default function ThankYou() {

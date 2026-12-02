@@ -49,6 +49,12 @@ export default function SiteFooter({ links, homeHref }: { links: NavLink[]; home
             >
               Web development in South Africa
             </Link>
+            <Link
+              href="/united-kingdom"
+              className={`mt-3 block w-fit rounded-sm text-sm text-muted transition hover:text-brand-ink ${FOCUS_RING}`}
+            >
+              Web development in the United Kingdom
+            </Link>
           </div>
         </div>
 
