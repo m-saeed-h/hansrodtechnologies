@@ -21,32 +21,37 @@ export const metadata: Metadata = {
     google: "gr0gPAB2UuJ9YMdWXa7aBYQPDBv0LsPe_XmhOTTgy1A",
   },
 
-  // Keep your other existing metadata below
   title: {
-    default: "Hansrod Technologies | Professional Software & Web Development",
+    default: "Hansrod Technologies | Web & Software Development South Africa & UK",
     template: "%s | Hansrod Technologies",
   },
+
   description:
-    "Hansrod Technologies is a South African software agency serving clients worldwide. We build professional business websites, e-commerce stores, custom software and intelligent AI solutions.",
+    "Professional website development, e-commerce solutions, custom software and AI automation for businesses in South Africa, the UK and worldwide. Beyond Ideas.",
+
   keywords: [
     "Hansrod Technologies",
     "web development South Africa",
+    "web development UK",
+    "website design South Africa",
+    "website design UK",
     "software development company",
-    "business website design",
     "e-commerce development",
     "Shopify development",
     "AI automation",
     "custom software development",
   ],
+
   openGraph: {
     title: "Hansrod Technologies | Beyond Ideas.",
     description:
-      "Software. Websites. Intelligent Solutions. Built in South Africa, serving clients worldwide.",
+      "Websites, e-commerce, custom software and AI solutions for businesses in South Africa, the UK and worldwide.",
     url: "https://hansrodtechnologies.com",
     siteName: "Hansrod Technologies",
     locale: "en_ZA",
     type: "website",
   },
+
   robots: {
     index: true,
     follow: true,
