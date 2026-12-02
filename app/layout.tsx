@@ -53,6 +53,29 @@ export const metadata: Metadata = {
   },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Hansrod Technologies",
+  url: "https://www.hansrodtechnologies.com",
+  logo: "https://www.hansrodtechnologies.com/logo-new.png",
+  description:
+    "Hansrod Technologies is a South African software agency serving clients worldwide, specialising in websites, e-commerce, custom software and AI solutions.",
+  email: "info@hansrodtechnologies.com",
+  areaServed: "Worldwide",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "ZA",
+  },
+  knowsAbout: [
+    "Web Development",
+    "E-commerce Development",
+    "Custom Software",
+    "Artificial Intelligence",
+    "Business Automation",
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -65,7 +88,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+  <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{
+      __html: JSON.stringify(structuredData),
+    }}
+  />
+  {children}
+</body>
     </html>
   );
 }
