@@ -1,70 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
-import {
-  Menu,
-  X,
-  Code,
-  ShoppingCart,
-  Bot,
-  Cpu,
-  type LucideIcon,
-} from "lucide-react";
+import { Code, ShoppingCart, Bot, Cpu } from "lucide-react";
 
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import ThemeToggle from "@/app/ThemeToggle";
+
+import SiteNav from "@/app/_components/SiteNav";
+import SiteFooter from "@/app/_components/SiteFooter";
+import ServiceCard, { type Service } from "@/app/_components/ServiceCard";
+import OrbitVisual from "@/app/_components/OrbitVisual";
+import ContactSection from "@/app/_components/ContactSection";
+import { FOCUS_RING, HOME_LINKS, fadeUp } from "@/app/_components/ui";
 
 const OrbitalScene = dynamic(() => import("@/app/OrbitalScene"), {
   ssr: false,
 });
-
-/** Dark logo has a solid navy background; the light one is transparent with navy text. */
-function Logo({ className, priority }: { className: string; priority?: boolean }) {
-  return (
-    <>
-      <Image
-        src="/logo-new.png"
-        alt="Hansrod Technologies"
-        width={1457}
-        height={403}
-        priority={priority}
-        className={`hidden h-auto dark:block ${className}`}
-      />
-      <Image
-        src="/logo-light.png"
-        alt="Hansrod Technologies"
-        width={1457}
-        height={403}
-        priority={priority}
-        className={`h-auto dark:hidden ${className}`}
-      />
-    </>
-  );
-}
-
-const SITE_URL = "https://hansrodtechnologies.com";
-const CONTACT_EMAIL = "info@hansrodtechnologies.com";
-
-const NAV_LINKS = [
-  ["Home", "#home"],
-  ["Services", "#services"],
-  ["About", "#about"],
-  ["Portfolio", "#portfolio"],
-  ["Contact", "#contact"],
-] as const;
-
-const FOCUS_RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-page";
-
-type Service = {
-  number: string;
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  features: string[];
-};
 
 const SERVICES: Service[] = [
   {
@@ -169,104 +120,14 @@ const STRENGTHS = [
   },
 ];
 
-/** Shared fade-up used by every section heading. */
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.8 },
-} as const;
-
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  // Close the mobile menu with the Escape key
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen]);
-
   return (
     // reducedMotion="user": skips transform animations for visitors who ask for less motion
     <MotionConfig reducedMotion="user">
       {/* overflow-x-clip (not overflow-hidden) so the sticky nav keeps working */}
       <main className="min-h-screen overflow-x-clip bg-page text-fg">
 
-        {/* Navigation */}
-        <nav className="sticky top-0 z-50 flex items-center justify-between bg-page/80 px-6 py-5 backdrop-blur-xl md:px-12">
-          <a href="#home" className={`rounded-sm ${FOCUS_RING}`}>
-            <Logo priority className="w-[160px] md:w-[220px]" />
-          </a>
-
-          {/* Desktop navigation */}
-          <div className="hidden items-center gap-8 text-sm text-soft md:flex">
-            {NAV_LINKS.map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                className={`rounded-sm transition hover:text-fg ${FOCUS_RING}`}
-              >
-                {label}
-              </a>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-3">
-            <a
-              href="#contact"
-              className={`hidden rounded-full bg-brand text-white px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark sm:inline-flex ${FOCUS_RING}`}
-            >
-              Get a Quote
-            </a>
-
-            <ThemeToggle
-              className={`rounded-lg border border-brand/40 p-2.5 text-fg transition hover:bg-brand/10 ${FOCUS_RING}`}
-            />
-
-            {/* Mobile menu button */}
-            <button
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              className={`rounded-lg border border-brand/40 p-2 text-fg transition hover:bg-brand/10 md:hidden ${FOCUS_RING}`}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-            >
-              {menuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-
-          {/* Mobile dropdown */}
-          {menuOpen && (
-            <div
-              id="mobile-menu"
-              className="absolute left-0 right-0 top-full mx-4 rounded-2xl border border-brand/20 bg-surface p-6 shadow-xl md:hidden"
-            >
-              <div className="flex flex-col gap-5 text-sm text-soft">
-                {NAV_LINKS.map(([label, href]) => (
-                  <a
-                    key={label}
-                    href={href}
-                    onClick={() => setMenuOpen(false)}
-                    className={`rounded-sm transition hover:text-accent ${FOCUS_RING}`}
-                  >
-                    {label}
-                  </a>
-                ))}
-
-                <a
-                  href="#contact"
-                  onClick={() => setMenuOpen(false)}
-                  className={`rounded-full bg-brand text-white px-5 py-3 text-center font-semibold ${FOCUS_RING}`}
-                >
-                  Get a Quote
-                </a>
-              </div>
-            </div>
-          )}
-        </nav>
+        <SiteNav links={HOME_LINKS} homeHref="#home" quoteHref="#contact" />
 
         {/* Cinematic Hero */}
         <section
@@ -350,55 +211,14 @@ export default function Home() {
             </motion.div>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {SERVICES.map((service, index) => {
-                const Icon = service.icon;
-                return (
-                  <motion.div
-                    key={service.number}
-                    initial={{ opacity: 0, y: 35 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: index * 0.12 }}
-                    className="group relative overflow-hidden rounded-2xl border border-fg/10 bg-surface p-7 transition duration-300 hover:-translate-y-2 hover:border-brand/50 hover:shadow-[0_15px_50px_-20px_#087BFF]"
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="absolute right-5 top-5 text-5xl font-black text-fg/4"
-                    >
-                      {service.number}
-                    </div>
-
-                    <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-xl border border-brand/30 bg-brand/10 text-brand-ink transition group-hover:bg-brand group-hover:text-white">
-                      <Icon size={26} aria-hidden="true" />
-                    </div>
-
-                    <h3 className="text-xl font-bold text-fg">{service.title}</h3>
-
-                    <p className="mt-4 min-h-[100px] text-sm leading-relaxed text-muted">
-                      {service.description}
-                    </p>
-
-                    <div className="mt-6 space-y-3 border-t border-fg/10 pt-6">
-                      {service.features.map((feature) => (
-                        <div
-                          key={feature}
-                          className="flex items-center gap-3 text-sm text-soft"
-                        >
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_10px_#087BFF]" />
-                          {feature}
-                        </div>
-                      ))}
-                    </div>
-
-                    <a
-                      href="#contact"
-                      className={`mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-brand-ink transition-all hover:gap-4 ${FOCUS_RING}`}
-                    >
-                      Discuss a project <span aria-hidden="true">→</span>
-                    </a>
-                  </motion.div>
-                );
-              })}
+              {SERVICES.map((service, index) => (
+                <ServiceCard
+                  key={service.number}
+                  service={service}
+                  index={index}
+                  ctaHref="#contact"
+                />
+              ))}
             </div>
           </div>
         </section>
@@ -451,35 +271,7 @@ export default function Home() {
             </motion.div>
 
             {/* Right: Global technology visual */}
-            <motion.div
-              initial={{ opacity: 0, x: 35 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9 }}
-              aria-hidden="true"
-              className="relative mx-auto flex aspect-square w-full max-w-[480px] items-center justify-center"
-            >
-              <div className="absolute inset-10 rounded-full bg-blue-600/20 blur-[90px]" />
-
-              <div className="relative flex aspect-square w-[85%] items-center justify-center rounded-full border border-brand/20 bg-linear-to-br from-blue-500/10 via-surface to-page shadow-[0_0_80px_-30px_#087BFF]">
-                <div className="absolute inset-5 rounded-full border border-blue-400/20" />
-                <div className="absolute inset-12 rounded-full border border-blue-400/10" />
-
-                <div className="absolute h-full w-full rounded-full border border-dashed border-blue-400/30 motion-safe:animate-[spin_25s_linear_infinite]" />
-
-                <div className="relative flex h-28 w-28 items-center justify-center rounded-full bg-brand/20 shadow-[0_0_60px_#087BFF]">
-                  <div className="h-16 w-16 rounded-full bg-linear-to-br from-cyan-300 via-brand to-blue-900 shadow-[0_0_35px_#087BFF]" />
-                </div>
-
-                <div className="absolute left-[8%] top-[28%] h-3 w-3 rounded-full bg-cyan-300 shadow-[0_0_20px_#00C8FF]" />
-                <div className="absolute right-[12%] top-[35%] h-2.5 w-2.5 rounded-full bg-brand shadow-[0_0_20px_#087BFF]" />
-                <div className="absolute bottom-[15%] left-[30%] h-2.5 w-2.5 rounded-full bg-blue-300 shadow-[0_0_20px_#087BFF]" />
-
-                <div className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-brand/20 bg-page/80 px-5 py-2 text-xs font-semibold tracking-widest text-accent backdrop-blur-md">
-                  CONNECTING POSSIBILITIES
-                </div>
-              </div>
-            </motion.div>
+            <OrbitVisual label="CONNECTING POSSIBILITIES" />
           </div>
 
           {/* Company strengths */}
@@ -664,194 +456,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section
-          id="contact"
-          className="relative overflow-hidden border-t border-fg/5 px-6 py-28 md:px-12 lg:px-20"
-        >
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(8,123,255,0.12),transparent_60%)]" />
+        <ContactSection />
 
-          <div className="relative mx-auto max-w-7xl">
-            <motion.div {...fadeUp} className="mx-auto mb-16 max-w-3xl text-center">
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-brand-ink">
-                Contact Us
-              </p>
-              <h2 className="text-4xl font-extrabold tracking-tight md:text-6xl">
-                Let&apos;s Build Something <span className="text-brand-ink">Great.</span>
-              </h2>
-              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-                Have an idea, a project or a business challenge? Let&apos;s talk
-                about how we can bring it to life.
-              </p>
-            </motion.div>
-
-            <div className="grid gap-12 md:grid-cols-2">
-              <motion.div
-                initial={{ opacity: 0, x: -35 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-              >
-                <h3 className="text-2xl font-bold text-fg">
-                  Let&apos;s Start a Conversation
-                </h3>
-                <p className="mt-4 leading-7 text-muted">
-                  Tell us about your project. Whether you need a website, an
-                  online store, intelligent automation or custom software,
-                  we&apos;d love to hear from you.
-                </p>
-
-                <div className="mt-10 space-y-6">
-                  <div>
-                    <p className="text-sm text-subtle">Email</p>
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}`}
-                      className={`mt-1 inline-block rounded-sm text-fg transition hover:text-brand-ink ${FOCUS_RING}`}
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
-                  </div>
-
-                  <div>
-                    <p className="text-sm text-subtle">Location</p>
-                    <p className="mt-1 text-fg">
-                      South Africa · Serving Clients Worldwide
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.form
-                initial={{ opacity: 0, x: 35 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.9 }}
-                action={`https://formsubmit.co/${CONTACT_EMAIL}`}
-                method="POST"
-                className="space-y-5 rounded-2xl border border-fg/10 bg-surface p-6 md:p-8"
-              >
-                <input type="hidden" name="_subject" value="New Hansrod Technologies Enquiry" />
-                <input type="hidden" name="_captcha" value="true" />
-                <input type="hidden" name="_template" value="table" />
-                {/* Send visitors back to our own thank-you page instead of FormSubmit's */}
-                <input type="hidden" name="_next" value={`${SITE_URL}/thank-you`} />
-                {/* Honeypot: hidden from people, bots fill it in and get rejected */}
-                <input
-                  type="text"
-                  name="_honey"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  className="hidden"
-                />
-
-                <div>
-                  <label htmlFor="contact-name" className="mb-2 block text-sm text-soft">
-                    Your Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    name="name"
-                    required
-                    autoComplete="name"
-                    placeholder="Enter your name"
-                    className="w-full rounded-lg border border-fg/10 bg-page px-4 py-3 text-fg outline-none transition placeholder:text-subtle focus:border-brand focus:ring-2 focus:ring-brand/30"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-email" className="mb-2 block text-sm text-soft">
-                    Email Address
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    name="email"
-                    required
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    className="w-full rounded-lg border border-fg/10 bg-page px-4 py-3 text-fg outline-none transition placeholder:text-subtle focus:border-brand focus:ring-2 focus:ring-brand/30"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="mb-2 block text-sm text-soft">
-                    Tell Us About Your Project
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    required
-                    rows={5}
-                    placeholder="Tell us what you have in mind..."
-                    className="w-full resize-none rounded-lg border border-fg/10 bg-page px-4 py-3 text-fg outline-none transition placeholder:text-subtle focus:border-brand focus:ring-2 focus:ring-brand/30"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-brand text-white px-6 py-4 font-semibold shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
-                >
-                  Send Enquiry
-                </button>
-              </motion.form>
-            </div>
-          </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="border-t border-fg/10 bg-surface-2 px-6 py-12 md:px-12 lg:px-20">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid gap-10 md:grid-cols-3">
-              <div>
-                <a href="#home" className={`inline-block rounded-sm ${FOCUS_RING}`}>
-                  <Logo className="w-52" />
-                </a>
-                <p className="mt-4 max-w-xs text-sm leading-6 text-muted">
-                  Beyond Ideas. Building modern software, websites and
-                  intelligent solutions for businesses worldwide.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="mb-4 font-semibold text-fg">Quick Links</h3>
-                <div className="flex flex-col items-start gap-3 text-sm text-muted">
-                  {NAV_LINKS.map(([label, href]) => (
-                    <a
-                      key={label}
-                      href={href}
-                      className={`rounded-sm transition hover:text-brand-ink ${FOCUS_RING}`}
-                    >
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h3 className="mb-4 font-semibold text-fg">Get In Touch</h3>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className={`rounded-sm text-sm text-muted transition hover:text-brand-ink ${FOCUS_RING}`}
-                >
-                  {CONTACT_EMAIL}
-                </a>
-                <p className="mt-3 text-sm text-muted">
-                  South Africa · Serving Clients Worldwide
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-12 border-t border-fg/10 pt-6 text-center">
-              {/* Hard-coded: new Date() breaks static prerendering here. Update each January. */}
-              <p className="text-xs text-subtle">
-                © 2026 Hansrod Technologies. All rights reserved.
-              </p>
-              <p className="mt-2 text-xs tracking-wider text-brand-ink">BEYOND IDEAS.</p>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter links={HOME_LINKS} homeHref="#home" />
       </main>
     </MotionConfig>
   );

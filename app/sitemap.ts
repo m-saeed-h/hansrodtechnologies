@@ -1,16 +1,21 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "./_components/ui";
 
-// Fixed date so the sitemap is built once at build time.
-// Bump it when you make meaningful content changes.
-const LAST_UPDATED = new Date("2026-11-30");
-
+// Fixed dates so the sitemap is built once at build time.
+// Bump a page's date when you make meaningful content changes to it.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://hansrodtechnologies.com",
-      lastModified: LAST_UPDATED,
+      url: SITE_URL,
+      lastModified: new Date("2026-11-30"),
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${SITE_URL}/south-africa`,
+      lastModified: new Date("2026-12-02"),
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
   ];
 }

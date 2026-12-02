@@ -15,26 +15,26 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://hansrodtechnologies.com"),
+  metadataBase: new URL("https://www.hansrodtechnologies.com"),
 
   verification: {
     google: "gr0gPAB2UuJ9YMdWXa7aBYQPDBv0LsPe_XmhOTTgy1A",
   },
 
   title: {
-    default: "Hansrod Technologies | Web & Software Development South Africa & UK",
+    default: "Hansrod Technologies | Web & Software Development South Africa & United Kingdom",
     template: "%s | Hansrod Technologies",
   },
 
   description:
-    "Professional website development, e-commerce solutions, custom software and AI automation for businesses in South Africa, the UK and worldwide. Beyond Ideas.",
+    "Professional website development, e-commerce solutions, custom software and AI automation for businesses in South Africa, the United Kingdom and worldwide. Beyond Ideas.",
 
   keywords: [
     "Hansrod Technologies",
     "web development South Africa",
-    "web development UK",
+    "web development United Kingdom",
     "website design South Africa",
-    "website design UK",
+    "website design United Kingdom",
     "software development company",
     "e-commerce development",
     "Shopify development",
@@ -45,8 +45,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Hansrod Technologies | Beyond Ideas.",
     description:
-      "Websites, e-commerce, custom software and AI solutions for businesses in South Africa, the UK and worldwide.",
-    url: "https://hansrodtechnologies.com",
+      "Websites, e-commerce, custom software and AI solutions for businesses in South Africa, the United Kingdom and worldwide.",
+    url: "https://www.hansrodtechnologies.com",
     siteName: "Hansrod Technologies",
     locale: "en_ZA",
     type: "website",
