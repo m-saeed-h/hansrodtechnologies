@@ -62,6 +62,9 @@ const structuredData = {
   description:
     "Hansrod Technologies is a South African software agency serving clients worldwide, specialising in websites, e-commerce, custom software and AI solutions.",
   email: "info@hansrodtechnologies.com",
+  sameAs: [
+  "https://www.instagram.com/hansrodtechnologies/",
+],
   areaServed: "Worldwide",
   address: {
     "@type": "PostalAddress",
