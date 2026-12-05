@@ -70,15 +70,6 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
-    id: "corporate-website",
-    title: "Corporate Website",
-    category: "Web Development",
-    description:
-      "A premium digital presence designed to help a professional business build trust, communicate its value and attract customers.",
-    tags: ["Responsive Design", "Modern UI", "SEO Ready"],
-    visual: "corporate",
-  },
-  {
     id: "wadud-perfumes",
     title: "WADUD Perfumes",
     category: "Shopify E-commerce",
@@ -93,6 +84,31 @@ const PROJECTS: Project[] = [
     client: true,
     url: "https://wadudperfumes.com/",
     urlLabel: "Visit Live Store",
+  },
+  {
+    id: "patel-electrical",
+    title: "Patel Electrical",
+    category: "Business Website",
+    description:
+      "A modern website for a Durban electrical contractor, with light and dark modes, animated service highlights and one-tap WhatsApp and phone enquiries.",
+    tags: ["Responsive Design", "Light & Dark Mode", "WhatsApp Leads"],
+    visual: "corporate",
+    image: {
+      src: "/portfolio/patel-electrical.webp",
+      alt: "Patel Electrical homepage: navy and gold hero reading “Powering Homes. Supporting Businesses.” beside a glowing light bulb illustration",
+    },
+    client: true,
+    url: "/projects/patel-electrical",
+    urlLabel: "View Website",
+  },
+  {
+    id: "corporate-website",
+    title: "Corporate Website",
+    category: "Web Development",
+    description:
+      "A premium digital presence designed to help a professional business build trust, communicate its value and attract customers.",
+    tags: ["Responsive Design", "Modern UI", "SEO Ready"],
+    visual: "corporate",
   },
   {
     id: "intelligent-business-platform",
@@ -316,7 +332,7 @@ export default function Home() {
               </p>
             </motion.div>
 
-            <div className="grid gap-8 lg:grid-cols-3">
+            <div className="grid gap-8 md:grid-cols-2">
               {PROJECTS.map((project, index) => (
                 <motion.article
                   key={project.id}
@@ -327,11 +343,11 @@ export default function Home() {
                   className="group overflow-hidden rounded-2xl border border-fg/10 bg-surface transition duration-300 hover:-translate-y-2 hover:border-brand/40"
                 >
                   {/* Project visual */}
-                  <div className="relative flex h-64 items-center justify-center overflow-hidden bg-linear-to-br from-[#DCE8F7] via-page to-surface-2 dark:from-[#102B4B] dark:to-[#06101D] p-6">
+                  <div className="relative flex h-72 items-center justify-center overflow-hidden bg-linear-to-br from-[#DCE8F7] via-page to-surface-2 dark:from-[#102B4B] dark:to-[#06101D] p-6">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,123,255,0.18),transparent_70%)]" />
 
                     {project.image && (
-                      <div className="relative w-full max-w-[340px] overflow-hidden rounded-xl border border-blue-400/30 bg-page shadow-2xl transition duration-500 group-hover:scale-105">
+                      <div className="relative w-full max-w-100 overflow-hidden rounded-xl border border-blue-400/30 bg-page shadow-2xl transition duration-500 group-hover:scale-105">
                         {/* Browser chrome */}
                         <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-fg/10 px-3 py-2">
                           <span className="h-2 w-2 rounded-full bg-slate-600" />
@@ -343,7 +359,7 @@ export default function Home() {
                           alt={project.image.alt}
                           width={1400}
                           height={723}
-                          sizes="(min-width: 1024px) 340px, 90vw"
+                          sizes="(min-width: 768px) 400px, 90vw"
                           className="h-auto w-full"
                         />
                       </div>
@@ -409,16 +425,18 @@ export default function Home() {
                       </div>
                     )}
 
-                    <span className="absolute left-5 top-5 rounded-full border border-brand/30 bg-page/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent">
-                      {project.client ? "Client Project" : "Concept Project"}
-                    </span>
                   </div>
 
                   {/* Project details */}
                   <div className="p-7">
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-ink">
-                      {project.category}
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-ink">
+                        {project.category}
+                      </p>
+                      <span className="rounded-full border border-brand/30 bg-brand/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent">
+                        {project.client ? "Client Project" : "Concept Project"}
+                      </span>
+                    </div>
 
                     <h3 className="mt-3 text-xl font-bold text-fg">{project.title}</h3>
 

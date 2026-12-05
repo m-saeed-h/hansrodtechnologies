@@ -234,7 +234,7 @@ export default function PatelElectricalExperience() {
             <div className="flex shrink-0 items-center gap-3">
               <a
                 href={PHONE_HREF}
-                className={`hidden items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-[#07111F]/80 transition-colors hover:text-[#8A6318] lg:inline-flex dark:text-white/80 dark:hover:text-[#D6AD55] ${FOCUS}`}
+                className={`hidden items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-[#07111F]/80 transition-colors hover:text-[#8A6318] md:inline-flex dark:text-white/80 dark:hover:text-[#D6AD55] ${FOCUS}`}
               >
                 <Phone size={16} /> {PHONE_LABEL}
               </a>
