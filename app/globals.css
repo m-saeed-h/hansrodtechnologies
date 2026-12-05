@@ -62,3 +62,10 @@ body {
   background: var(--page);
   color: var(--fg);
 }
+
+/* Patel Electrical: service ticker (two copies side by side, shift by one copy). */
+@keyframes pe-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
