@@ -345,7 +345,7 @@ export default function PatelElectricalExperience() {
 
           {/* Scrolling service ticker */}
           <div className="relative border-y border-[#07111F]/10 bg-white/60 py-4 dark:border-white/10 dark:bg-white/3">
-            <div className="flex w-max motion-safe:animate-[pe-marquee_40s_linear_infinite]">
+            <div className="flex w-max motion-safe:animate-[marquee_40s_linear_infinite]">
               {[0, 1].map((copy) => (
                 <ul
                   key={copy}

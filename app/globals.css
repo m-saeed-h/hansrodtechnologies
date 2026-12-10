@@ -63,8 +63,8 @@ body {
   color: var(--fg);
 }
 
-/* Patel Electrical: service ticker (two copies side by side, shift by one copy). */
-@keyframes pe-marquee {
+/* Scrolling ticker strips: two identical copies side by side, shifted by one copy. */
+@keyframes marquee {
   to {
     transform: translateX(-50%);
   }

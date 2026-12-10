@@ -1,5 +1,5 @@
 // Generated from the client's photos (resized to 1200px WebP). Order = display order.
-export type GalleryCategory = "cakes" | "cupcakes" | "desserts" | "cookies" | "traybakes" | "drinks" | "favours" | "cakeshed";
+export type GalleryCategory = "cakes" | "cupcakes" | "desserts" | "cookies" | "traybakes" | "drinks" | "favours";
 
 export type GalleryPhoto = {
   src: string;
@@ -61,8 +61,4 @@ export const GALLERY: GalleryPhoto[] = [
   { src: "/bakestagram/gallery/dessert-table.webp", width: 1200, height: 900, category: "desserts", alt: "Dessert table of pistachio, strawberry and Oreo cups" },
   { src: "/bakestagram/gallery/pistachio-cups-close-up.webp", width: 900, height: 1200, category: "desserts", alt: "Close-up of pistachio and chocolate dessert cups" },
   { src: "/bakestagram/gallery/chocolate-drizzle-cheesecake-cups.webp", width: 1200, height: 900, category: "desserts", alt: "Cheesecake cups with chocolate drizzle" },
-  { src: "/bakestagram/gallery/cake-shed-day.webp", width: 684, height: 972, category: "cakeshed", alt: "The pink Bakestagram Cake Shed by the roadside, with its 5-star food hygiene rating on the front" },
-  { src: "/bakestagram/gallery/cake-shed-open.webp", width: 666, height: 1200, category: "cakeshed", alt: "The Cake Shed open and stocked with labelled cakes and treats, with a card reader on the top shelf" },
-  { src: "/bakestagram/gallery/cake-shed-night.webp", width: 900, height: 1200, category: "cakeshed", alt: "The pink Cake Shed closed up at night" },
-  { src: "/bakestagram/gallery/cake-shed-night-open.webp", width: 900, height: 1200, category: "cakeshed", alt: "The Cake Shed lit up at night, stocked with boxed treats and a card machine" },
 ];

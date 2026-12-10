@@ -22,13 +22,7 @@ const RED_BUTTON =
  * Desktop (lg+): logo, inline links, enquiry button.
  * Below lg: logo, enquiry button (sm+) and a menu button that opens a dropdown with the links.
  */
-export default function BakestagramNav({
-  serifClass,
-  whatsapp,
-}: {
-  serifClass: string;
-  whatsapp: string;
-}) {
+export default function BakestagramNav({ whatsapp }: { whatsapp: string }) {
   const [open, setOpen] = useState(false);
 
   // Close on Escape, and if the window grows to desktop width while the menu is open.
@@ -51,19 +45,16 @@ export default function BakestagramNav({
         <Link
           href="/projects/bakestagram"
           onClick={() => setOpen(false)}
-          className={`flex min-w-0 items-center gap-2.5 rounded-md ${FOCUS}`}
+          className={`flex min-w-0 shrink items-center rounded-md ${FOCUS}`}
         >
           <Image
-            src="/bakestagram/cupcake.png"
-            alt=""
-            width={270}
-            height={320}
+            src="/bakestagram/web-logo.png"
+            alt="Bakestagram: Sweet Things. Made Special."
+            width={900}
+            height={297}
             priority
-            className="h-10 w-auto sm:h-11"
+            className="h-12 w-auto sm:h-14"
           />
-          <span className={`${serifClass} truncate text-xl font-bold tracking-tight sm:text-2xl`}>
-            Bakestagram
-          </span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 text-sm font-semibold lg:flex">

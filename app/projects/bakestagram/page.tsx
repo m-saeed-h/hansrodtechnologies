@@ -103,7 +103,7 @@ export default function BakestagramPage() {
       style={{ colorScheme: "light" }}
       className={`${playfair.variable} min-h-screen overflow-x-clip bg-[#fffaf8] text-[#211414]`}
     >
-      <BakestagramNav serifClass={SERIF} whatsapp={WHATSAPP} />
+      <BakestagramNav whatsapp={WHATSAPP} />
 
       {/* Hero */}
       <section className="relative px-6 py-16 md:py-24">
@@ -202,10 +202,19 @@ export default function BakestagramPage() {
       </section>
 
       {/* Decorative strip */}
+      {/* Scrolls on its own: two identical halves, shifted left by one half, then repeat.
+          Stays still for visitors who turn on "reduce motion". */}
       <div aria-hidden="true" className="overflow-hidden bg-[#c20d2c] py-4 text-white">
-        <div className="flex min-w-max justify-around gap-10 text-xs font-bold uppercase tracking-[0.3em]">
-          {Array.from({ length: 4 }).map((_, index) => (
-            <span key={index}>CAKES ✦ CUPCAKES ✦ COOKIES ✦ SWEET TREATS ✦</span>
+        <div className="flex w-max motion-safe:animate-[marquee_45s_linear_infinite]">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0 text-xs font-bold uppercase tracking-[0.3em]">
+              {/* 6 repeats ≈ 3000px per half, wider than large monitors, so no gap shows. */}
+              {Array.from({ length: 6 }).map((_, index) => (
+                <span key={index} className="whitespace-nowrap pr-10">
+                  CAKES ✦ CUPCAKES ✦ COOKIES ✦ SWEET TREATS ✦
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       </div>
@@ -392,13 +401,14 @@ export default function BakestagramPage() {
       {/* Footer */}
       <footer className="bg-[#211414] px-6 py-10 text-white">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
-          <div className="flex items-center gap-3">
-            <Image src="/bakestagram/cupcake.png" alt="" width={270} height={320} className="h-12 w-auto" />
-            <div>
-              <p className={`${SERIF} text-xl font-bold`}>Bakestagram</p>
-              <p className="text-xs tracking-wider text-[#f3a16c]">SWEET THINGS. MADE SPECIAL.</p>
-            </div>
-          </div>
+          {/* Light-text version of the logo for the dark footer. */}
+          <Image
+            src="/bakestagram/web-logo-dark.png"
+            alt="Bakestagram: Sweet Things. Made Special."
+            width={900}
+            height={297}
+            className="h-16 w-auto"
+          />
 
           <div className="text-xs leading-6 text-[#cdbbb5]">
             {/* Hard-coded: new Date() breaks static prerendering. Update each January. */}

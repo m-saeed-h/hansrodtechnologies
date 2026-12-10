@@ -13,7 +13,6 @@ const FILTERS: [label: string, value: GalleryCategory | "all"][] = [
   ["Traybakes", "traybakes"],
   ["Mojitos", "drinks"],
   ["Sweet Bags", "favours"],
-  ["Cake Shed", "cakeshed"],
 ];
 
 const PAGE = 12;
