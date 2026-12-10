@@ -20,12 +20,18 @@ export default function SiteNav({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Close the mobile menu with the Escape key
+  // Close the menu with Escape, or when the screen widens to desktop (e.g. rotating an iPad).
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const desktop = matchMedia("(min-width: 1024px)");
+    const onWide = () => desktop.matches && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    desktop.addEventListener("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onWide);
+    };
   }, [menuOpen]);
 
   return (
@@ -34,13 +40,14 @@ export default function SiteNav({
         <Logo priority className="w-[160px] md:w-[220px]" />
       </Link>
 
-      {/* Desktop navigation */}
-      <div className="hidden items-center gap-8 text-sm text-soft md:flex">
+      {/* Desktop navigation. From lg (1024px), not md: at iPad-portrait widths the links,
+          logo and buttons don't fit on one line. */}
+      <div className="hidden items-center gap-8 text-sm text-soft lg:flex">
         {links.map(([label, href]) => (
           <Link
             key={label}
             href={href}
-            className={`rounded-sm transition hover:text-fg ${FOCUS_RING}`}
+            className={`rounded-sm whitespace-nowrap transition hover:text-fg ${FOCUS_RING}`}
           >
             {label}
           </Link>
@@ -50,7 +57,7 @@ export default function SiteNav({
       <div className="flex items-center gap-3">
         <Link
           href={quoteHref}
-          className={`hidden rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark sm:inline-flex ${FOCUS_RING}`}
+          className={`hidden whitespace-nowrap rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-[0_0_30px_-10px_#087BFF] transition hover:bg-brand-dark sm:inline-flex ${FOCUS_RING}`}
         >
           Get a Quote
         </Link>
@@ -59,11 +66,11 @@ export default function SiteNav({
           className={`rounded-lg border border-brand/40 p-2.5 text-fg transition hover:bg-brand/10 ${FOCUS_RING}`}
         />
 
-        {/* Mobile menu button */}
+        {/* Menu button (phones and tablets) */}
         <button
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
-          className={`rounded-lg border border-brand/40 p-2 text-fg transition hover:bg-brand/10 md:hidden ${FOCUS_RING}`}
+          className={`rounded-lg border border-brand/40 p-2 text-fg transition hover:bg-brand/10 lg:hidden ${FOCUS_RING}`}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -72,11 +79,11 @@ export default function SiteNav({
         </button>
       </div>
 
-      {/* Mobile dropdown */}
+      {/* Dropdown (phones and tablets) */}
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="absolute left-0 right-0 top-full mx-4 rounded-2xl border border-brand/20 bg-surface p-6 shadow-xl md:hidden"
+          className="absolute left-0 right-0 top-full mx-4 rounded-2xl border border-brand/20 bg-surface p-6 shadow-xl lg:hidden"
         >
           <div className="flex flex-col gap-5 text-sm text-soft">
             {links.map(([label, href]) => (

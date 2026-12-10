@@ -17,6 +17,7 @@ const SERIF = "[font-family:var(--font-bk-serif)]";
 const WHATSAPP =
   "https://wa.me/447533574827?text=Hi%20Bakestagram!%20I%27d%20like%20to%20make%20an%20enquiry.";
 const INSTAGRAM = "https://www.instagram.com/bakestagram/";
+const TIKTOK = "https://www.tiktok.com/@bakestagram";
 const EMAIL = "ummeksaleh@outlook.com";
 
 const products = [
@@ -282,17 +283,23 @@ export default function BakestagramPage() {
           </ul>
 
           <p className="mt-10 text-center text-sm text-[#705d58]">
-            Follow us on Instagram to see more of our creations.
+            Follow @bakestagram on Instagram and TikTok to see more of our creations.
           </p>
-          <div className="mt-5 text-center">
-            <a
-              href={INSTAGRAM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex rounded-md border-2 border-[#c20d2c] px-7 py-3 text-sm font-bold text-[#c20d2c] transition hover:bg-[#c20d2c] hover:text-white ${FOCUS_ON_BLUSH}`}
-            >
-              FOLLOW @BAKESTAGRAM
-            </a>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            {[
+              ["INSTAGRAM", INSTAGRAM],
+              ["TIKTOK", TIKTOK],
+            ].map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex rounded-md border-2 border-[#c20d2c] px-7 py-3 text-sm font-bold text-[#c20d2c] transition hover:bg-[#c20d2c] hover:text-white ${FOCUS_ON_BLUSH}`}
+              >
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </section>
@@ -310,23 +317,33 @@ export default function BakestagramPage() {
             <span aria-hidden="true" className="mt-6 block h-0.75 w-14 bg-white/70" />
             <p className="mt-6 leading-8 text-white/90">
               The Bakestagram Cake Shed is another way to get your hands on
-              something sweet. Follow our Instagram for the latest updates
-              about the Cake Shed.
+              something sweet. Follow us on Instagram and TikTok for the latest
+              updates about the Cake Shed.
             </p>
-            <a
-              href={INSTAGRAM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`mt-8 inline-flex rounded-md bg-[#fffaf8] px-7 py-4 text-sm font-bold text-[#c20d2c] transition hover:bg-[#f5e5df] ${FOCUS_ON_RED}`}
-            >
-              FIND US ON INSTAGRAM
-            </a>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex rounded-md bg-[#fffaf8] px-7 py-4 text-sm font-bold text-[#c20d2c] transition hover:bg-[#f5e5df] ${FOCUS_ON_RED}`}
+              >
+                INSTAGRAM
+              </a>
+              <a
+                href={TIKTOK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex rounded-md border-2 border-[#fffaf8] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#fffaf8] hover:text-[#c20d2c] ${FOCUS_ON_RED}`}
+              >
+                TIKTOK
+              </a>
+            </div>
           </div>
 
           <figure className="relative">
             {/* Two real photos of the shed: open and stocked, and closed by day. */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <div className="relative aspect-3/4 overflow-hidden rounded-md border-4 border-white/90 shadow-2xl shadow-black/20">
+              <div className="relative aspect-9/16 overflow-hidden rounded-md border-4 border-white/90 shadow-2xl shadow-black/20">
                 <Image
                   src="/bakestagram/gallery/cake-shed-open.webp"
                   alt="The Cake Shed open and stocked with labelled cakes and treats, with a card reader on the top shelf"
@@ -335,13 +352,14 @@ export default function BakestagramPage() {
                   className="object-cover"
                 />
               </div>
-              <div className="relative mt-10 aspect-3/4 overflow-hidden rounded-md border-4 border-white/90 shadow-2xl shadow-black/20">
+              <div className="relative mt-10 aspect-9/16 overflow-hidden rounded-md border-4 border-white/90 shadow-2xl shadow-black/20">
                 <Image
-                  src="/bakestagram/gallery/cake-shed-day.webp"
+                  src="/bakestagram/gallery/cake-shed-day-cropped.webp"
                   alt="The pink Bakestagram Cake Shed by the roadside, with its 5-star food hygiene rating on the front"
                   fill
                   sizes="(min-width: 768px) 260px, 50vw"
-                  className="object-cover"
+                  // Cropped to remove a parked car; the shed sits at the left edge, so keep that side.
+                  className="object-cover object-left"
                 />
               </div>
             </div>
@@ -388,6 +406,14 @@ export default function BakestagramPage() {
             >
               INSTAGRAM
             </a>
+            <a
+              href={TIKTOK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${OUTLINE_BUTTON} ${FOCUS_ON_BLUSH}`}
+            >
+              TIKTOK
+            </a>
           </div>
 
           <p className="mt-8 text-xs leading-6 text-[#705d58]">
@@ -411,6 +437,16 @@ export default function BakestagramPage() {
 
           <div className="text-xs leading-6 text-[#705d58] sm:text-right">
             {/* Hard-coded: new Date() breaks static prerendering. Update each January. */}
+            <p>
+              Follow @bakestagram on{" "}
+              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className={`rounded-sm font-semibold text-[#c20d2c] transition hover:text-[#9e0922] ${FOCUS}`}>
+                Instagram
+              </a>{" "}
+              and{" "}
+              <a href={TIKTOK} target="_blank" rel="noopener noreferrer" className={`rounded-sm font-semibold text-[#c20d2c] transition hover:text-[#9e0922] ${FOCUS}`}>
+                TikTok
+              </a>
+            </p>
             <p>© 2026 Bakestagram. All rights reserved.</p>
             <p>
               Website developed by{" "}
