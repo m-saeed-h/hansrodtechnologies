@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import BakestagramNav from "./BakestagramNav";
 import Gallery from "./Gallery";
 
 // Serif close to the logo's wordmark. Without it, `font-serif` falls back to Times New Roman on Windows.
@@ -17,14 +18,6 @@ const WHATSAPP =
   "https://wa.me/447433574827?text=Hi%20Bakestagram!%20I%27d%20like%20to%20make%20an%20enquiry.";
 const INSTAGRAM = "https://www.instagram.com/bakestagram/";
 const EMAIL = "ummeksaleh@outlook.com";
-
-const NAV = [
-  ["Our Story", "#about"],
-  ["Our Treats", "#treats"],
-  ["Gallery", "#gallery"],
-  ["Cake Shed", "#cakeshed"],
-  ["Contact", "#contact"],
-] as const;
 
 const products = [
   {
@@ -110,57 +103,7 @@ export default function BakestagramPage() {
       style={{ colorScheme: "light" }}
       className={`${playfair.variable} min-h-screen overflow-x-clip bg-[#fffaf8] text-[#211414]`}
     >
-      {/* Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#eadbd5] bg-[#fffaf8]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
-          <Link
-            href="/projects/bakestagram"
-            className={`flex min-w-0 items-center gap-2.5 rounded-md ${FOCUS}`}
-          >
-            <Image
-              src="/bakestagram/cupcake.png"
-              alt=""
-              width={270}
-              height={320}
-              priority
-              className="h-11 w-auto"
-            />
-            <span className={`${SERIF} truncate text-xl font-bold tracking-tight sm:text-2xl`}>
-              Bakestagram
-            </span>
-          </Link>
-
-          <nav aria-label="Main" className="hidden items-center gap-8 text-sm font-semibold md:flex">
-            {NAV.map(([label, href]) => (
-              <a key={href} href={href} className={`rounded-sm transition hover:text-[#c20d2c] ${FOCUS}`}>
-                {label}
-              </a>
-            ))}
-          </nav>
-
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${RED_BUTTON} shrink-0 px-4 py-2.5 text-xs sm:px-5 sm:py-3 ${FOCUS}`}
-          >
-            <span className="sm:hidden">ENQUIRE</span>
-            <span className="hidden sm:inline">MAKE AN ENQUIRY</span>
-          </a>
-        </div>
-
-        {/* Section links on phones (hidden on desktop, where they sit in the bar above). */}
-        <nav
-          aria-label="Sections"
-          className="flex gap-5 overflow-x-auto border-t border-[#eadbd5] px-6 py-2.5 text-xs font-semibold [scrollbar-width:none] sm:justify-center md:hidden"
-        >
-          {NAV.map(([label, href]) => (
-            <a key={href} href={href} className={`rounded-sm whitespace-nowrap transition hover:text-[#c20d2c] ${FOCUS}`}>
-              {label}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <BakestagramNav serifClass={SERIF} whatsapp={WHATSAPP} />
 
       {/* Hero */}
       <section className="relative px-6 py-16 md:py-24">
