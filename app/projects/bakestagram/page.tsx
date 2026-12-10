@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
 const SERIF = "[font-family:var(--font-bk-serif)]";
 
 const WHATSAPP =
-  "https://wa.me/447433574827?text=Hi%20Bakestagram!%20I%27d%20like%20to%20make%20an%20enquiry.";
+  "https://wa.me/447533574827?text=Hi%20Bakestagram!%20I%27d%20like%20to%20make%20an%20enquiry.";
 const INSTAGRAM = "https://www.instagram.com/bakestagram/";
 const EMAIL = "ummeksaleh@outlook.com";
 
