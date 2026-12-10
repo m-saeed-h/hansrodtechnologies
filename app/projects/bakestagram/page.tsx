@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import BakestagramNav from "./BakestagramNav";
 import Gallery from "./Gallery";
+import { EMAIL, INSTAGRAM, TIKTOK, WHATSAPP } from "./contact";
 
 // Serif close to the logo's wordmark. Without it, `font-serif` falls back to Times New Roman on Windows.
 const playfair = Playfair_Display({
@@ -14,11 +15,6 @@ const playfair = Playfair_Display({
 });
 const SERIF = "[font-family:var(--font-bk-serif)]";
 
-const WHATSAPP =
-  "https://wa.me/447533574827?text=Hi%20Bakestagram!%20I%27d%20like%20to%20make%20an%20enquiry.";
-const INSTAGRAM = "https://www.instagram.com/bakestagram/";
-const TIKTOK = "https://www.tiktok.com/@bakestagram";
-const EMAIL = "ummeksaleh@outlook.com";
 
 const products = [
   {
