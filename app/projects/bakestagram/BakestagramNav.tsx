@@ -41,19 +41,20 @@ export default function BakestagramNav({ whatsapp }: { whatsapp: string }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#eadbd5] bg-[#fffaf8]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-6 sm:py-4">
         <Link
           href="/projects/bakestagram"
           onClick={() => setOpen(false)}
           className={`flex min-w-0 shrink items-center rounded-md ${FOCUS}`}
         >
           <Image
-            src="/bakestagram/web-logo.png"
+            src="/bakestagram/web-logo-trimmed.png"
             alt="Bakestagram: Sweet Things. Made Special."
-            width={900}
-            height={297}
+            width={1345}
+            height={338}
             priority
-            className="h-12 w-auto sm:h-14"
+            sizes="260px"
+            className="h-11 w-auto sm:h-12 xl:h-14"
           />
         </Link>
 

@@ -87,8 +87,6 @@ const FOCUS_ON_BLUSH =
 // For the red Cake Shed band.
 const FOCUS_ON_RED =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#c20d2c]";
-const FOCUS_ON_DARK =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3a16c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#211414]";
 
 const RED_BUTTON =
   "rounded-md bg-[#c20d2c] font-bold text-white transition hover:bg-[#9e0922]";
@@ -399,25 +397,26 @@ export default function BakestagramPage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#211414] px-6 py-10 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
-          {/* Light-text version of the logo for the dark footer. */}
+      <footer className="border-t border-[#eadbd5] bg-[#fffaf8] px-6 py-12">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 text-center sm:flex-row sm:text-left">
+          {/* The stacked logo, shown on cream as designed. */}
           <Image
-            src="/bakestagram/web-logo-dark.png"
+            src="/bakestagram/logo.png"
             alt="Bakestagram: Sweet Things. Made Special."
-            width={900}
-            height={297}
-            className="h-16 w-auto"
+            width={1000}
+            height={718}
+            sizes="200px"
+            className="h-32 w-auto"
           />
 
-          <div className="text-xs leading-6 text-[#cdbbb5]">
+          <div className="text-xs leading-6 text-[#705d58] sm:text-right">
             {/* Hard-coded: new Date() breaks static prerendering. Update each January. */}
             <p>© 2026 Bakestagram. All rights reserved.</p>
             <p>
               Website developed by{" "}
               <Link
                 href="/"
-                className={`rounded-sm font-semibold text-white transition hover:text-[#f3a16c] ${FOCUS_ON_DARK}`}
+                className={`rounded-sm font-semibold text-[#c20d2c] transition hover:text-[#9e0922] ${FOCUS}`}
               >
                 Hansrod Technologies
               </Link>
