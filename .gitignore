@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original client phone photos (the site uses the resized copies in public/bakestagram/gallery)
+/public/bakestagram/images/

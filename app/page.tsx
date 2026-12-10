@@ -102,6 +102,22 @@ const PROJECTS: Project[] = [
     urlLabel: "View Website",
   },
   {
+    id: "bakestagram",
+    title: "Bakestagram",
+    category: "Business Website",
+    description:
+      "A warm, photo-led website for a Bradford home bakery, with a filterable gallery of their bakes, their roadside Cake Shed and quick WhatsApp enquiries.",
+    tags: ["Responsive Design", "Photo Gallery", "WhatsApp Leads"],
+    visual: "corporate",
+    image: {
+      src: "/portfolio/bakestagram.webp",
+      alt: "Bakestagram homepage: “Sweet things. Made special.” beside a collage of a raspberry cake, a pink heart cake and cupcakes",
+    },
+    client: true,
+    url: "/projects/bakestagram",
+    urlLabel: "View Website",
+  },
+  {
     id: "corporate-website",
     title: "Corporate Website",
     category: "Web Development",
@@ -332,7 +348,8 @@ export default function Home() {
               </p>
             </motion.div>
 
-            <div className="grid gap-8 md:grid-cols-2">
+            {/* Flex-wrap so an odd last card sits centred instead of alone on the left. */}
+            <div className="flex flex-wrap justify-center gap-8">
               {PROJECTS.map((project, index) => (
                 <motion.article
                   key={project.id}
@@ -340,7 +357,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: index * 0.15 }}
-                  className="group overflow-hidden rounded-2xl border border-fg/10 bg-surface transition duration-300 hover:-translate-y-2 hover:border-brand/40"
+                  className="group w-full overflow-hidden rounded-2xl border border-fg/10 bg-surface transition duration-300 md:w-[calc(50%-1rem)] hover:-translate-y-2 hover:border-brand/40"
                 >
                   {/* Project visual */}
                   <div className="relative flex h-72 items-center justify-center overflow-hidden bg-linear-to-br from-[#DCE8F7] via-page to-surface-2 dark:from-[#102B4B] dark:to-[#06101D] p-6">
